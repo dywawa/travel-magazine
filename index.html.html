@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRAVELSCAPE | Premium Global Editorial Magazine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           1. CORE MAGAZINE EDITORIAL SYSTEM (DARK PREMIUM ARCHIVE)
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #03070c;
+            color: #f1f5f9;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* Fixed Premium Header */
+        header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 25px 8%;
+            background: rgba(3, 7, 12, 0.96);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            z-index: 9999;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 5px;
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(135deg, #fff 30%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #94a3b8;
+            text-decoration: none;
+            transition: 0.3s ease;
+            font-weight: 600;
+            padding: 8px 0;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #d4af37;
+            border-bottom: 2px solid #d4af37;
+        }
+
+        /* Page System Controls */
+        .page-content {
+            display: none;
+            animation: fadeInPage 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sub-banner {
+            height: 380px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding-top: 100px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            margin-bottom: 60px;
+        }
+
+        .sub-banner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(3, 7, 12, 0.4), #03070c);
+        }
+
+        .sub-banner h1 {
+            position: relative;
+            font-size: 52px;
+            letter-spacing: 4px;
+            font-weight: 900;
+            text-transform: uppercase;
+            z-index: 2;
+            color: #fff;
+        }
+
+        .sub-banner p {
+            position: relative;
+            z-index: 2;
+            font-style: italic;
+            color: #d4af37;
+            margin-top: 10px;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+
+        .container {
+            width: 86%;
+            margin: 0 auto 100px auto;
+        }
+
+        .editorial-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .editorial-header span {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            color: #d4af37;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .editorial-header h2 {
+            font-size: 40px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* ==========================================================================
+           PAGE 1: HOME (EXCLUSIVE COVER STORY)
+           ========================================================================== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 8%;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(3, 7, 12, 0.45), #03070c), 
+                        url('https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            z-index: -1;
+        }
+
+        .hero span.tag {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: #d4af37;
+            font-weight: 800;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 68px;
+            font-weight: 900;
+            max-width: 950px;
+            line-height: 1.15;
+            margin-bottom: 25px;
+            color: #fff;
+        }
+
+        .hero h1 span {
+            font-style: italic;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 400;
+            color: #d4af37;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: #cbd5e1;
+            margin-bottom: 40px;
+            max-width: 680px;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .btn-editorial {
+            display: inline-block;
+            text-decoration: none;
+            background: transparent;
+            color: #d4af37;
+            padding: 18px 38px;
+            font-weight: 700;
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            border: 1px solid #d4af37;
+            transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+
+        .btn-editorial:hover {
+            background: #d4af37;
+            color: #03070c;
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .trend-card {
+            position: relative;
+            height: 520px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.02);
+            cursor: pointer;
+        }
+
+        .trend-card img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .trend-card:hover img {
+            transform: scale(1.06);
+            filter: brightness(0.65);
+        }
+
+        .trend-overlay {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 100%;
+            padding: 40px 30px;
+            background: linear-gradient(to top, #03070c 18%, transparent 75%);
+            display: flex; flex-direction: column; justify-content: flex-end;
+        }
+
+        .trend-overlay h3 {
+            font-size: 28px; font-weight: 700; margin-bottom: 5px; color: #fff;
+        }
+
+        .trend-overlay span {
+            color: #d4af37; font-size: 11px; text-transform: uppercase; letter-spacing: 3px; font-weight: 700;
+        }
+
+        .click-prompt {
+            font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #a4b5cb; margin-top: 15px;
+            opacity: 0; transform: translateY(10px); transition: 0.3s ease;
+        }
+
+        .trend-card:hover .click-prompt {
+            opacity: 1; transform: translateY(0);
+        }
+
+        .home-gallery-panel {
+            display: none;
+            background: #060d17;
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 45px;
+            margin-top: 45px;
+            animation: fadeInPage 0.5s ease;
+        }
+
+        .gallery-header {
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 20px; margin-bottom: 35px;
+        }
+
+        .gallery-header h3 { font-size: 30px; color: #d4af37; }
+
+        .close-gallery {
+            background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff;
+            padding: 8px 18px; cursor: pointer; font-size: 11px; text-transform: uppercase; letter-spacing: 2px;
+        }
+
+        .close-gallery:hover { background: #fff; color: #03070c; }
+
+        .images-showcase {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px;
+        }
+
+        .showcase-item { position: relative; height: 320px; overflow: hidden; }
+        .showcase-item img { width: 100%; height: 100%; object-fit: cover; }
+        .showcase-label {
+            position: absolute; bottom: 0; left: 0; width: 100%; padding: 15px;
+            background: rgba(3, 7, 12, 0.85); font-size: 12px; text-transform: uppercase;
+            letter-spacing: 2px; color: #fff; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        /* ==========================================================================
+           PAGE 2: DESTINATIONS (8 COUNTRIES EXTENDED PORTFOLIO)
+           ========================================================================== */
+        .dest-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 55px;
+        }
+
+        .dest-editorial-card {
+            background: #060d17;
+            border: 1px solid rgba(255,255,255,0.03);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .dest-editorial-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+        }
+
+        .dest-editorial-card img {
+            width: 100%; height: 260px; object-fit: cover;
+        }
+
+        .dest-editorial-card .card-body {
+            padding: 25px 20px; text-align: center;
+        }
+
+        .dest-editorial-card h3 {
+            font-size: 22px; letter-spacing: 1px; margin-bottom: 8px; color: #fff;
+        }
+
+        .dest-editorial-card p.subtitle {
+            font-size: 11px; color: #d4af37; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-bottom: 18px;
+        }
+
+        .btn-view-culture {
+            font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #94a3b8;
+            border-top: 1px solid rgba(255,255,255,0.08); padding-top: 15px; display: block; font-weight: 700;
+        }
+
+        .dest-editorial-card:hover .btn-view-culture { color: #d4af37; }
+
+        .culture-display-panel {
+            display: none;
+            background: #081120;
+            border-left: 4px solid #d4af37;
+            padding: 50px;
+            margin-top: 60px;
+            animation: fadeInPage 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .culture-grid {
+            display: grid; grid-template-columns: 1.3fr 1fr; gap: 50px; align-items: center;
+        }
+
+        .culture-text h3 { font-size: 36px; color: #fff; margin-bottom: 20px; }
+        .culture-text .philosophy-title {
+            color: #d4af37; font-size: 12px; text-transform: uppercase; letter-spacing: 3px; font-weight: 800; margin-bottom: 10px; display: block;
+        }
+
+        .culture-text p { color: #cbd5e1; font-size: 15px; line-height: 1.9; margin-bottom: 25px; text-align: justify; }
+        .culture-img { height: 420px; overflow: hidden; border: 1px solid rgba(255,255,255,0.08); }
+        .culture-img img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* ==========================================================================
+           PAGE 3: MAGAZINE (DYNAMIC REPORT NEWS SWITCHER)
+           ========================================================================== */
+        .magazine-layout {
+            display: grid; grid-template-columns: 1.6fr 1fr; gap: 50px;
+        }
+
+        .main-dispatches h2 {
+            font-size: 32px; letter-spacing: 1px; border-bottom: 2px solid #d4af37; padding-bottom: 15px; margin-bottom: 40px; text-transform: uppercase;
+        }
+
+        .active-magazine-viewport {
+            animation: fadeInPage 0.6s ease;
+        }
+
+        .article-meta {
+            display: flex; gap: 20px; align-items: center; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #94a3b8; margin-bottom: 20px;
+        }
+
+        .article-meta .category { color: #d4af37; font-weight: 800; }
+        .active-magazine-viewport h3 { font-size: 38px; font-weight: 700; line-height: 1.25; margin-bottom: 25px; color: #fff; }
+        .article-hero-img { width: 100%; height: 450px; object-fit: cover; margin-bottom: 30px; border: 1px solid rgba(255,255,255,0.05); }
+        .active-magazine-viewport p { font-size: 16px; color: #cbd5e1; line-height: 1.9; text-align: justify; margin-bottom: 25px; }
+
+        .sidebar-editorial { border-left: 1px solid rgba(255,255,255,0.08); padding-left: 40px; }
+        .sidebar-editorial h3 { font-size: 22px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 30px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px; }
+        
+        .sidebar-card {
+            background: #060d17; padding: 15px; margin-bottom: 30px; cursor: pointer; border: 1px solid transparent; transition: 0.3s;
+        }
+
+        .sidebar-card:hover { border-color: #d4af37; transform: translateX(5px); }
+        .sidebar-card img { width: 100%; height: 160px; object-fit: cover; margin-bottom: 15px; }
+        .sidebar-card h4 { font-size: 17px; margin-bottom: 8px; color: #fff; transition: 0.3s; }
+        .sidebar-card:hover h4 { color: #d4af37; }
+        .sidebar-card p { font-size: 13px; color: #94a3b8; line-height: 1.6; }
+
+        /* ==========================================================================
+           PAGE 4: TRAVEL STYLE (ANIMATED CARDS & LONG-FORM ARTICLES)
+           ========================================================================== */
+        .style-editorial-row {
+            display: flex; flex-direction: column; gap: 80px; margin-top: 50px;
+        }
+
+        .style-article-node {
+            display: grid; grid-template-columns: 1fr 1.2fr; gap: 50px; align-items: center;
+            background: #060d17; border: 1px solid rgba(255,255,255,0.02); padding: 40px;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); position: relative; overflow: hidden;
+        }
+
+        .style-article-node::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: transparent; transition: 0.3s;
+        }
+
+        .style-article-node:hover {
+            transform: scale(1.02) translateY(-5px); border-color: rgba(212,175,55,0.2); box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        .style-article-node:hover::before { background: #d4af37; }
+        .style-node-img { height: 380px; overflow: hidden; }
+        .style-node-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+        .style-article-node:hover .style-node-img img { transform: scale(1.04); }
+
+        .style-node-text span.num { font-family: 'Playfair Display', serif; font-size: 45px; font-weight: 900; color: #d4af37; display: block; line-height: 1; margin-bottom: 10px; }
+        .style-node-text h3 { font-size: 28px; color: #fff; margin-bottom: 20px; }
+        .style-node-text p { font-size: 15px; color: #cbd5e1; line-height: 1.8; text-align: justify; margin-bottom: 15px; }
+
+        /* ==========================================================================
+           PAGE 5: ABOUT
+           ========================================================================== */
+        .about-section { max-width: 750px; margin: 0 auto; text-align: center; padding: 40px 0; }
+        .about-section blockquote {
+            font-family: 'Playfair Display', serif; font-style: italic; font-size: 32px; line-height: 1.4; color: #fff; margin-bottom: 40px; position: relative;
+        }
+
+        .about-section blockquote::before {
+            content: '“'; font-size: 80px; color: rgba(212,175,55,0.2); position: absolute; top: -40px; left: 50%; transform: translateX(-50%);
+        }
+
+        .about-section p { font-size: 16px; color: #cbd5e1; line-height: 2; text-align: justify; }
+
+        footer {
+            background: #010408; padding: 60px; text-align: center; border-top: 1px solid rgba(255,255,255,0.03); font-size: 11px; color: #64748b; letter-spacing: 3px; text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         NAVIGATION
+         ========================================== -->
+    <header>
+        <div class="logo" onclick="switchPage('home')">TRAVELSCAPE</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a id="nav-home" class="active" onclick="switchPage('home')">Home</a></li>
+                <li><a id="nav-destination" onclick="switchPage('destination')">Destination</a></li>
+                <li><a id="nav-magazine" onclick="switchPage('magazine')">Magazine</a></li>
+                <li><a id="nav-style" onclick="switchPage('style')">Travel Style</a></li>
+                <li><a id="nav-about" onclick="switchPage('about')">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ==========================================
+         PAGE 1: HOME (EDITORIAL SPOTLIGHTS)
+         ========================================== -->
+    <div id="page-home" class="page-content active">
+        <div class="hero">
+            <div class="hero-bg"></div>
+            <span class="tag">Exclusive Cover Story</span>
+            <h1>The Grand Chronicles of World <span>Heritage & Culture</span>.</h1>
+            <p>Welcome to TRAVELSCAPE, an elite digital archive tailored specifically for the intellectual voyager. We intentionally look past trivial tourist maps to unearth deep-seated global culture, architectural philosophy, and the profound historical echoes that define civilization.</p>
+            <div>
+                <span class="btn-editorial" onclick="switchPage('destination')">Explore Portfolios</span>
+            </div>
+        </div>
+
+        <div class="container" style="margin-top: 100px;">
+            <div class="editorial-header">
+                <span>Curated Archival Spotlights</span>
+                <h2>Interactive Masterpieces</h2>
+            </div>
+            
+            <div class="grid-3">
+                <div class="trend-card" onclick="revealHomeGallery('japan')">
+                    <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80">
+                    <div class="trend-overlay">
+                        <span>Heritage Spotlight</span>
+                        <h3>JAPAN</h3>
+                        <div class="click-prompt">✦ Click to reveal attractions</div>
+                    </div>
+                </div>
+                <div class="trend-card" onclick="revealHomeGallery('switzerland')">
+                    <img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=600&q=80">
+                    <div class="trend-overlay">
+                        <span>Alpine Chronicles</span>
+                        <h3>SWITZERLAND</h3>
+                        <div class="click-prompt">✦ Click to reveal attractions</div>
+                    </div>
+                </div>
+                <div class="trend-card" onclick="revealHomeGallery('italy')">
+                    <img src="https://images.unsplash.com/photo-1529260830199-42c24126f198?auto=format&fit=crop&w=600&q=80">
+                    <div class="trend-overlay">
+                        <span>Imperial Legacies</span>
+                        <h3>ITALY</h3>
+                        <div class="click-prompt">✦ Click to reveal attractions</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Home Gallery Panel (Interactivity) -->
+            <div id="home-gallery-panel" class="home-gallery-panel">
+                <div class="gallery-header">
+                    <h3 id="gallery-title">Country Showcase</h3>
+                    <button class="close-gallery" onclick="closeHomeGallery()">Close Panel ✕</button>
+                </div>
+                <div id="gallery-images" class="images-showcase">
+                    <!-- Injected dynamically via JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE 2: DESTINATIONS (8 COUNTRIES EXPENDED)
+         ========================================== -->
+    <div id="page-destination" class="page-content">
+        <!-- HANYA GAMBAR BANNER DI SINI SAHAJA YANG DITUKAR -->
+        <div class="sub-banner" style="background-image: url('https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1920&q=80');">
+            <h1>Heritage Portfolios</h1>
+            <p>Exploring the core philosophies of diverse landscapes</p>
+        </div>
+
+        <div class="container">
+            <div class="editorial-header">
+                <span>Cultural Geography</span>
+                <h2>Civilizations of East & West</h2>
+            </div>
+
+            <div class="dest-grid">
+                <!-- Malaysia -->
+                <div class="dest-editorial-card" onclick="showCulture('malaysia')">
+                    <img src="../../../../Downloads/How Many Days Should You Spend in Kuala Lumpur_.jpg">
+                    <div class="card-body">
+                        <p class="subtitle">Maritime Tropical Hub</p>
+                        <h3>Malaysia</h3>
+                        <span class="btn-view-culture">Uncover Culture ➔</span>
+                    </div>
+                </div>
+                <!-- Japan -->
+                <div class="dest-editorial-card" onclick="showCulture('japan')">
+                    <img src="https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=600&q=80">
+                    <div class="card-body">
+                        <p class="subtitle">Eastern Sanctuary</p>
+                        <h3>Japan</h3>
+                        <span class="btn-view-culture">Uncover Culture ➔</span>
+                    </div>
+                </div>
+                <!-- Switzerland -->
+                <div class="dest-editorial-card" onclick="showCulture('switzerland')">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80">
+                    <div class="card-body">
+                        <p class="subtitle">Alpine Heights</p>
+                        <h3>Switzerland</h3>
+                        <span class="btn-view-culture">Uncover Culture ➔</span>
+                    </div>
+                </div>
+                <!-- Italy -->
+                <div class="dest-editorial-card" onclick="showCulture('italy')">
+                    <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80">
+                    <div class="card-body">
+                        <p class="subtitle">The Renaissance Cradle</p>
+                        <h3>Italy</h3>
+                        <span class="btn-view-culture">Uncover Culture ➔</span>
+                    </div>
+                </div>
+                <!-- China -->
+                <div class="dest-editorial-card" onclick="showCulture('china')">
+                    <img src="https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=600&q=80">
+                    <div class="card-body">
+                        <p class="subtitle">Dynastic Legacy</p>
+                        <h3>China</h3>
+                        <span class="btn-view-culture">Uncover Culture ➔</span>
+                    </div>
+                </div>
+                <!-- Indonesia -->
+                <div class="dest-editorial-card" onclick="showCulture('indonesia')">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80">
+                    <div class="card-body">
+                        <p class="subtitle">Archipelago Realm</p>
+                        <h3>Indonesia</h3>
+                        <span class="btn-view-culture">Uncover Culture ➔</span>
+                    </div>
+                </div>
+                <!-- Korea -->
+                <div class="dest-editorial-card" onclick="showCulture('korea')">
+                    <img src="../../../../Downloads/cherry blossom at night in seoul ,korea by Nattanai CJ_ on 500px.jpg">
+                    <div class="card-body">
+                        <p class="subtitle">The Peninsula Grace</p>
+                        <h3>Korea</h3>
+                        <span class="btn-view-culture">Uncover Culture ➔</span>
+                    </div>
+                </div>
+                <!-- Thailand -->
+                <div class="dest-editorial-card" onclick="showCulture('thailand')">
+                    <img src="https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=600&q=80">
+                    <div class="card-body">
+                        <p class="subtitle">Siam Heritage</p>
+                        <h3>Thailand</h3>
+                        <span class="btn-view-culture">Uncover Culture ➔</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Culture Interactive Panel -->
+            <div id="culture-panel" class="culture-display-panel">
+                <div class="culture-grid">
+                    <div class="culture-text">
+                        <span id="culture-philosophy-tag" class="philosophy-title">Philosophy Label</span>
+                        <h3 id="culture-title">Country Title</h3>
+                        <p id="culture-desc-1">Culture information text part 1.</p>
+                        <p id="culture-desc-2">Culture information text part 2.</p>
+                        <button class="close-gallery" onclick="closeCulturePanel()">Close Showcase ✕</button>
+                    </div>
+                    <div class="culture-img">
+                        <img id="culture-main-img" src="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE 3: MAGAZINE (NEWS MAGAZINE VIEWPORT SYSTEM)
+         ========================================== -->
+    <div id="page-magazine" class="page-content">
+        <div class="sub-banner" style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80');">
+            <h1>The Global Dispatch</h1>
+            <p>Investigative Journalism & Current Affairs Reports</p>
+        </div>
+
+        <div class="container">
+            <div class="magazine-layout">
+                <!-- Main Magazine Article Content Viewport -->
+                <div class="main-dispatches">
+                    <h2>Current Editorial Issue</h2>
+                    <div id="magazine-viewport" class="active-magazine-viewport">
+                        <!-- Loaded dynamically via JavaScript based on user clicks on sidebar -->
+                    </div>
+                </div>
+
+                <!-- Interactive Sidebar Reports -->
+                <div class="sidebar-editorial">
+                    <h3>Trending Dispatches</h3>
+                    
+                    <div class="sidebar-card" onclick="loadMagazineArticle('japan')">
+                        <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=400&q=80">
+                        <h4>Kyoto's Battle to Preserve Traditional Machiya</h4>
+                        <p>Real-estate capitalism and architectural preservation clash in Japan's historical cultural core.</p>
+                    </div>
+
+                    <div class="sidebar-card" onclick="loadMagazineArticle('switzerland')">
+                        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400&q=80">
+                        <h4>Glacier Melt Shifting Swiss-Italian Borders</h4>
+                        <p>How extreme climate events are prompting legal border redraws and reshaping high alpine tourism.</p>
+                    </div>
+
+                    <div class="sidebar-card" onclick="loadMagazineArticle('malaysia')">
+                        <img src="../../../../Downloads/Better than Maldives where villas cost $500 and Mabul keeps macro diving for $225.jpg">
+                        <h4>Borneo's Dive Tourism vs Ocean Defense</h4>
+                        <p>An in-depth analysis of community coral planting battling luxury travel commercialization in Mabul.</p>
+                    </div>
+
+                    <div class="sidebar-card" onclick="loadMagazineArticle('indonesia')">
+                        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=400&q=80">
+                        <h4>Bali's Infrastructure Strain & Sacred Land Protections</h4>
+                        <p>Balinese elders push new legislative limits against massive commercial resorts to save local rice terraces.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE 4: TRAVEL STYLE (ANIMATED LONG-FORM PHILSOPHY)
+         ========================================== -->
+    <div id="page-style" class="page-content">
+        <div class="sub-banner" style="background-image: url('https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1920&q=80');">
+            <h1>Travel Philosophy</h1>
+            <p>Elevate your global movements and analytical mindset</p>
+        </div>
+
+        <div class="container">
+            <div class="editorial-header">
+                <span>Curated Modern Guidelines</span>
+                <h2>The Art of Premium Exploration</h2>
+            </div>
+
+            <div class="style-editorial-row">
+                <!-- Tip 1 -->
+                <div class="style-article-node">
+                    <div class="style-node-img">
+                        <img src="../../../../Downloads/download (13).jpg">
+                    </div>
+                    <div class="style-node-text">
+                        <span class="num">01</span>
+                        <h3>Embracing Depth: The Mechanics of 'Slow Travel'</h3>
+                        <p>Modern commercial tourism has conditioned travelers to treat geographical spaces like simple digital checklists—hustling through ten iconic monuments in forty-eight hours to compile micro-content. Premium exploration demands the opposite choice. Spending at least five full days inside a localized neighborhood forces you to shift away from aggressive consumer speed.</p>
+                        <p>By slowing down your pacings, you build authentic rapport with local merchants, observe unscripted morning rituals, and absorb the true architectural pulse of a city beyond curated tourist displays.</p>
+                    </div>
+                </div>
+
+                <!-- Tip 2 -->
+                <div class="style-article-node">
+                    <div class="style-node-img">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80">
+                    </div>
+                    <div class="style-node-text">
+                        <span class="num">02</span>
+                        <h3>Sustainable Luxury: Ethical Cultural Exchange</h3>
+                        <p>Luxury is no longer measured purely by five-star amenities or gilded lobbies; true modern sophistication lies in environmental stewardship and economic respect for host communities. Choosing eco-conscious heritage stays, dining at zero-kilometer sourcing establishments, and hiring local historians directly ensures your presence enriches the local ecosystem.</p>
+                        <p>Mindful travel requires recognizing that every region has unique socio-ecological boundaries. Prioritizing low-impact mobility and supporting native artisan traditions guarantees that world heritage sites remain vibrant for future generations.</p>
+                    </div>
+                </div>
+
+                <!-- Tip 3 -->
+                <div class="style-article-node">
+                    <div class="style-node-img">
+                        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=600&q=80">
+                    </div>
+                    <div class="style-node-text">
+                        <span class="num">03</span>
+                        <h3>The Art of Intentional Disconnection</h3>
+                        <p>In an era dominated by hyper-connectivity, the greatest luxury on any journey is deliberate digital isolation. Immersing yourself fully in foreign landscapes requires stepping away from constant notifications and real-time feeds to cultivate genuine presence.</p>
+                        <p>Documenting a journey through tactile means—such as hand-drawn sketches, physical journaling, or dedicated analog photography—allows you to process experiences at a deeper cognitive level, turning fleeting moments into lasting intellectual insights.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         PAGE 5: ABOUT
+         ========================================== -->
+    <div id="page-about" class="page-content">
+        <div class="sub-banner" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1920&q=80');">
+            <h1>About Travelscape</h1>
+            <p>Our Editorial Philosophy & Vision</p>
+        </div>
+
+        <div class="container">
+            <div class="about-section">
+                <blockquote>
+                    "Travel is fatal to prejudice, bigotry, and narrow-mindedness, and many of our people need it sorely on these accounts."
+                </blockquote>
+                <p>
+                    TRAVELSCAPE was founded with a single mission: to redefine high-end travel journalism for the conscious intellectual voyager. We believe that true travel is not merely about visiting destinations, but about understanding the intricate webs of history, philosophy, architecture, and ecology that define our global community.
+                </p>
+                <br>
+                <p>
+                    Our dispatches, long-form portfolios, and architectural spotlights are researched with rigorous editorial integrity. Through deep storytelling, investigative insights, and stunning visual aesthetics, we aim to bridge cultural divides and inspire a deeper appreciation for world heritage.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer>
+ 
+    </footer>
+
+    <!-- ==========================================
+         JAVASCRIPT CONTROLS & INTERACTIVITY
+         ========================================== -->
+    <script>
+        // Data Store for Interactive Features
+        const galleryData = {
+            japan: [
+                { title: 'Fushimi Inari Shrine', img: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=600&q=80' },
+                { title: 'Arashiyama Bamboo Grove', img: 'https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=600&q=80' },
+                { title: 'Mount Fuji & Chureito Pagoda', img: 'https://images.unsplash.com/photo-1490806843957-31f4c9a91c65?auto=format&fit=crop&w=600&q=80' }
+            ],
+            switzerland: [
+                { title: 'The Matterhorn, Zermatt', img: 'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=600&q=80' },
+                { title: 'Lauterbrunnen Valley', img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=600&q=80' },
+                { title: 'Lake Lucerne Architecture', img: 'https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=600&q=80' }
+            ],
+            italy: [
+                { title: 'Colosseum, Rome', img: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=600&q=80' },
+                { title: 'Grand Canal, Venice', img: 'https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=600&q=80' },
+                { title: 'Amalfi Coast Skyline', img: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80' }
+            ]
+        };
+
+        const cultureData = {
+            malaysia: {
+                title: 'Malaysia: Maritime Crossroads',
+                tag: 'Tropical Synthesis & Heritage',
+                desc1: 'Positioned at the geographical heart of Southeast Asia, Malaysia represents a centuries-old confluence of Malay, Chinese, Indian, and indigenous trading traditions. The architectural evolution of Penang and Malacca offers an enduring testament to Euro-Asian maritime commerce.',
+                desc2: 'From the biodiversity-dense rainforests of Borneo to modern architectural landmarks like the Petronas Towers, Malaysia seamlessly balances ecological preservation with ambitious global modernization.',
+                img: 'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=800&q=80'
+            },
+            japan: {
+                title: 'Japan: Harmony of Form & Silence',
+                tag: 'Wabi-Sabi Architecture & Zen',
+                desc1: 'Japanese architectural aesthetics revolve around the delicate balance between nature, impermanence, and functional minimalism. Shinto reverence for natural forces deeply informs the spatial design of traditional shrines and contemporary urban centers alike.',
+                desc2: 'From the ancient wooden temples of Kyoto to the hyper-futuristic transit networks of Tokyo, Japan masterfully preserves ancient craft traditions alongside cutting-edge modern engineering.',
+                img: 'https://images.unsplash.com/photo-1542224566-6e85f2e6772f?auto=format&fit=crop&w=800&q=80'
+            },
+            switzerland: {
+                title: 'Switzerland: Alpine Sovereignty',
+                tag: 'High-Altitude Craftsmanship',
+                desc1: 'Defined by formidable mountain geography, Swiss culture is built upon precision engineering, localized autonomy, and profound respect for alpine landscapes. High-altitude rail lines and mountain pass architecture stand as monuments to human ingenuity.',
+                desc2: 'Beyond technical excellence, Swiss hospitality traditions focus on sustainable alpine living, timber architecture, and peaceful ecological co-existence with raw, unyielding nature.',
+                img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80'
+            },
+            italy: {
+                title: 'Italy: The Renaissance Ideal',
+                tag: 'Classical Aesthetics & Heritage',
+                desc1: 'Italy remains the undisputed cradle of Western classical architecture and artistic philosophy. From Roman structural engineering to Florentine Renaissance masterworks, Italian design places humanism and proportion at its center.',
+                desc2: 'Every region across the peninsula preserves unique culinary, linguistic, and architectural identities, united by a national commitment to preserving historical integrity and public life.',
+                img: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=80'
+            },
+            china: {
+                title: 'China: Dynastic Symmetry & Continuity',
+                tag: 'Imperial Geometry & Philosophy',
+                desc1: 'Chinese architectural traditions reflect Taoist and Confucian values of cosmic balance, spatial symmetry, and environmental harmony. The imperial structures of Beijing and the ancient Silk Road trading posts highlight millennia of political and cultural continuity.',
+                desc2: 'Today, historic water towns and traditional courtyards coexist with revolutionary green urban planning, establishing a vibrant dialog between ancient philosophy and future design.',
+                img: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=800&q=80'
+            },
+            indonesia: {
+                title: 'Indonesia: Archipelago Wisdom',
+                tag: 'Maritime Heritage & Diversity',
+                desc1: 'Spanning thousands of volcanic islands, Indonesia is home to extraordinary cultural and ecological diversity. From the ancient stone terraces of Borobudur to the intricate bamboo architecture of Bali, native design reflects deep spiritual connections with nature.',
+                desc2: 'Community-led conservation movements and sustainable craftsmanship continue to protect the archipelago’s delicate marine ecosystems and rich indigenous traditions.',
+                img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=800&q=80'
+            },
+            korea: {
+                title: 'Korea: Hanok Grace & Modern Dynamism',
+                tag: 'Spatial Aesthetics & Culture',
+                desc1: 'Korean design philosophy emphasizes Baesanimsu—positioning structures with mountains behind and rivers ahead for natural energy flow. Traditional Hanok architecture demonstrates exquisite timber joinery and organic integration with the surrounding terrain.',
+                desc2: 'In contemporary Seoul, historic palace grounds sit alongside world-leading modern infrastructure, creating an energetic blend of heritage and tech-driven innovation.',
+                img: 'https://images.unsplash.com/photo-1538669715515-5c3758f07af9?auto=format&fit=crop&w=800&q=80'
+            },
+            thailand: {
+                title: 'Thailand: The Sacred Art of Siam',
+                tag: 'Spiritual Legacy & Warm Hospitality',
+                desc1: 'Thai culture is deeply rooted in Theravada Buddhist philosophy, expressed through intricate temple artwork, gilded stupas, and vibrant riverfront communities. Sacred architecture integrates natural elements with master craft techniques.',
+                desc2: 'From the ancient ruins of Ayutthaya to modern Bangkok, Thailand’s legendary hospitality and rich culinary heritage remain central to its global appeal.',
+                img: 'https://images.unsplash.com/photo-1508009603885-50cf7c579365?auto=format&fit=crop&w=800&q=80'
+            }
+        };
+
+        const magazineArticles = {
+            japan: {
+                category: 'Heritage Preservation',
+                date: 'July 2026 Issue',
+                title: "Kyoto's Battle to Preserve Traditional Machiya Townhouses",
+                img: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=80',
+                text1: 'As global real-estate investments surge across Japan, Kyoto faces a critical turning point in preserving its historic urban landscape. Traditional Machiya—wooden townhouses built by local merchants during the Edo period—are increasingly being demolished to make way for modern developments.',
+                text2: 'However, a dedicated coalition of local architects, master carpenters, and heritage activists is pioneering innovative adaptive-reuse models. By converting these historic structures into boutique cultural spaces and residential sanctuaries, they are saving Kyoto’s architectural legacy while adapting to the demands of modern living.'
+            },
+            switzerland: {
+                category: 'Alpine Ecology',
+                date: 'July 2026 Issue',
+                title: 'Glacier Melt Shifting Swiss-Italian High-Altitude Borders',
+                img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80',
+                text1: 'Accelerated glacier retreat high in the Alps has led to an unexpected diplomatic challenge: shifting international borders between Switzerland and Italy. As natural watershed lines move with melting ice, historical boundary markers are being recalibrated by joint bilateral commissions.',
+                text2: 'This environmental phenomenon is reshaping high-alpine tourism and refuge management. Authorities are now pioneering flexible border agreements and investing heavily in eco-engineering projects to stabilize alpine ecosystems and protect high-altitude travel routes.'
+            },
+            malaysia: {
+                category: 'Ocean Conservation',
+                date: 'July 2026 Issue',
+                title: 'Borneo Dive Tourism vs Marine Life Restoration in Mabul',
+                img: 'https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=1000&q=80',
+                text1: 'Off the coast of Sabah, the island of Mabul serves as a focal point for the delicate balance between international dive tourism and fragile marine ecosystems. Rapid commercial development near world-renowned dive sites like Sipadan has placed immense pressure on coral reefs.',
+                text2: 'In response, local Bajau Laut communities and marine biologists have formed pioneering restoration partnerships. Through artificial reef propagation and strict diver capacity limits, Mabul is creating a global blueprint for community-led eco-tourism.'
+            },
+            indonesia: {
+                category: 'Cultural Sustainability',
+                date: 'July 2026 Issue',
+                title: 'Bali Infrastructure Strain & Sacred Land Protection',
+                img: 'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=80',
+                text1: 'Bali’s rapid tourism expansion has triggered intensive debates surrounding land use, freshwater distribution, and the preservation of sacred agricultural spaces. Rice terraces that have relied on the traditional Subak irrigation system for over a millennium face growing commercial encroachment.',
+                text2: 'To safeguard their cultural heritage, local village councils (Banjar) are enforcing strict zoning laws that protect sacred lands while promoting decentralized, sustainable travel alternatives across the island.'
+            }
+        };
+
+        // Navigation Switcher
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-content').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-links a').forEach(link => link.classList.remove('active'));
+            
+            document.getElementById('page-' + pageId).classList.add('active');
+            const activeNav = document.getElementById('nav-' + pageId);
+            if(activeNav) activeNav.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Initialize default article if switching to magazine page
+            if (pageId === 'magazine') {
+                loadMagazineArticle('japan');
+            }
+        }
+
+        // Home Gallery Interactivity
+        function revealHomeGallery(countryKey) {
+            const data = galleryData[countryKey];
+            if (!data) return;
+
+            const titleElem = document.getElementById('gallery-title');
+            const container = document.getElementById('gallery-images');
+            const panel = document.getElementById('home-gallery-panel');
+
+            titleElem.textContent = countryKey.toUpperCase() + ' — ARCHIVAL HIGHLIGHTS';
+            container.innerHTML = '';
+
+            data.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'showcase-item';
+                div.innerHTML = `
+                    <img src="${item.img}" alt="${item.title}">
+                    <div class="showcase-label">${item.title}</div>
+                `;
+                container.appendChild(div);
+            });
+
+            panel.style.display = 'block';
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeHomeGallery() {
+            document.getElementById('home-gallery-panel').style.display = 'none';
+        }
+
+        // Destination Culture Panel Interactivity
+        function showCulture(key) {
+            const item = cultureData[key];
+            if (!item) return;
+
+            document.getElementById('culture-philosophy-tag').textContent = item.tag;
+            document.getElementById('culture-title').textContent = item.title;
+            document.getElementById('culture-desc-1').textContent = item.desc1;
+            document.getElementById('culture-desc-2').textContent = item.desc2;
+            document.getElementById('culture-main-img').src = item.img;
+
+            const panel = document.getElementById('culture-panel');
+            panel.style.display = 'block';
+            panel.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeCulturePanel() {
+            document.getElementById('culture-panel').style.display = 'none';
+        }
+
+        // Magazine Dynamic Viewport Switcher
+        function loadMagazineArticle(key) {
+            const article = magazineArticles[key];
+            if (!article) return;
+
+            const viewport = document.getElementById('magazine-viewport');
+            viewport.style.opacity = '0';
+
+            setTimeout(() => {
+                viewport.innerHTML = `
+                    <div class="article-meta">
+                        <span class="category">${article.category}</span>
+                        <span>•</span>
+                        <span>${article.date}</span>
+                    </div>
+                    <h3>${article.title}</h3>
+                    <img class="article-hero-img" src="${article.img}" alt="${article.title}">
+                    <p>${article.text1}</p>
+                    <p>${article.text2}</p>
+                `;
+                viewport.style.opacity = '1';
+            }, 200);
+        }
+
+        // Initialize Default State
+        document.addEventListener('DOMContentLoaded', () => {
+            loadMagazineArticle('japan');
+        });
+    </script>
+</body>
+</html>
